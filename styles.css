@@ -1,0 +1,334 @@
+/* ==========================================================================
+   FONTS AND COLOURS: the only part of this file you may want to change.
+   --------------------------------------------------------------------------
+   The handwritten titles (home / about / work / contact) and your name are
+   your own images (images/title-*.png/webp and images/signature-hq.webp).
+
+   Serif and sans fonts are free stand-ins (PLACEHOLDER) from Google Fonts.
+   To use your own files for those:
+     1. Put the files (.woff2 is best, .ttf/.otf also work) in the "fonts" folder.
+     2. Remove the comment marks (slash-star) around the @font-face lines below, change the
+        file name.
+     3. Put the new family name first in the matching --font-… line.
+   ========================================================================== */
+
+/*
+@font-face { font-family: "MyScript"; src: url("fonts/MyScript.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "MySerif";  src: url("fonts/MySerif.woff2")  format("woff2"); font-display: swap; }
+@font-face { font-family: "MySans";   src: url("fonts/MySans.woff2")   format("woff2"); font-display: swap; }
+*/
+
+:root {
+  --font-serif:  "Playfair Display", Georgia, "Times New Roman", serif; /* about + work text */
+  --font-sans:   "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif; /* contact details   */
+
+  --crimson: #8F1633;      /* About + Work background */
+  --crimson-deep: #83112f;
+  --cream: #f7efe4;        /* text on crimson */
+  --paper: #f5f3e6;        /* Contact background colour under the paper texture */
+  --ink: #1d1b1a;          /* Contact text */
+
+  /* 1 design pixel, measured on the original 1366px-wide design */
+  --px: calc(100vw / 1366);
+}
+
+/* ========================= Layout (no need to edit) ===================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--crimson);
+  color: var(--cream);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { max-width: none; }
+h1, h2, h3 { margin: 0; font-weight: normal; }
+a { color: inherit; }
+section { position: relative; overflow: hidden; }
+
+/* -------------------------------- HOME ----------------------------------
+   Home is drawn on a 1366 x 768 "stage" — the size of the design — that is
+   scaled to fill the screen. Every number below is a pixel position measured
+   from the design, so it lines up with it exactly.                          */
+.home {
+  height: 100vh;
+  height: 100svh;
+  min-height: 520px;
+  background: #2a2a2a;
+  --u: max(calc(100vw / 1366), calc(100svh / 768));  /* 1 design pixel */
+  --cx: 683;                                           /* design x kept in the middle of the screen */
+}
+.home__stage {
+  position: absolute; top: 0;
+  left: calc(50% - var(--cx) * var(--u));
+  width: calc(1366 * var(--u));
+  height: calc(768 * var(--u));
+}
+.home__stage > * { position: absolute; }
+.home__photo {                   /* background photo: 1500 px wide, 93 px left / 69 px up */
+  left: calc(-93 * var(--u)); top: calc(-69 * var(--u));
+  width: calc(1500 * var(--u)); height: auto;
+  filter: grayscale(1);
+}
+.home__side { aspect-ratio: 1262 / 2000; pointer-events: none; }
+.home__side--left  { left: calc(-80 * var(--u)); top: calc(-125 * var(--u)); height: calc(780 * var(--u)); }
+.home__side--right { left: calc(850 * var(--u)); top: calc(-60 * var(--u));  height: calc(970 * var(--u)); }
+.home__panel { position: absolute; inset: 0; width: 100%; height: 100%; }
+.home__lily  { position: absolute; left: -2.4%; top: 54.5%; width: 76.4%; }   /* design: x -92, y 300, 376 wide */
+.home__floral {                 /* pink flowers, shown only where the right panel is */
+  position: absolute; inset: 0;
+  -webkit-mask: var(--mask) 0 0 / 100% 100% no-repeat;
+          mask: var(--mask) 0 0 / 100% 100% no-repeat;
+  mix-blend-mode: screen;
+}
+.home__floral img {              /* design: x 1090, y -55, 530 wide */
+  position: absolute; left: 39.2%; top: 0.5%; width: 86.6%;
+  filter: saturate(2.2) brightness(1.1);
+}
+
+.home__nav { left: 0; top: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+.home__nav ul { list-style: none; margin: 0; padding: 0; }
+.home__nav li { position: absolute; line-height: 0; pointer-events: auto; }
+/* each title image is sized and placed so its lettering matches the design */
+.home__nav li:nth-child(1) { left: calc(252.9 * var(--u)); top: calc(92.8 * var(--u));  width: calc(144.6 * var(--u)); }
+.home__nav li:nth-child(2) { left: calc(312.1 * var(--u)); top: calc(185.2 * var(--u)); width: calc(156.6 * var(--u)); }
+.home__nav li:nth-child(3) { left: calc(309.9 * var(--u)); top: calc(282.4 * var(--u)); width: calc(140.7 * var(--u)); }
+.home__nav li:nth-child(4) { left: calc(216.7 * var(--u)); top: calc(367.9 * var(--u)); width: calc(255.4 * var(--u)); }
+.home__nav li:nth-child(n+5) { position: static; }
+.home__nav a { display: block; transition: transform 0.3s ease, opacity 0.3s ease; }
+.home__nav img { display: block; width: 100%; height: auto; }
+.home__nav a:hover, .home__nav a:focus-visible { transform: translateX(6px); opacity: 0.85; }
+
+/* Small "← home" link at the bottom of About, Work and Contact */
+.back-home {
+  position: absolute; z-index: 5;
+  left: calc(30 * var(--px)); bottom: calc(14 * var(--px));
+  display: flex; align-items: center; gap: calc(2 * var(--px));
+  text-decoration: none; color: #fff;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.back-home img { display: block; width: calc(120 * var(--px)); min-width: 78px; height: auto; }
+.back-home__arrow {
+  font-family: var(--font-serif); line-height: 1;
+  font-size: clamp(20px, calc(30 * var(--px)), 40px);
+  text-shadow: 2px 3px 4px rgba(0, 0, 0, 0.35);
+  transform: translateY(-6%);
+}
+.back-home:hover, .back-home:focus-visible { transform: translateX(-4px); opacity: 0.85; }
+.contact .back-home { color: var(--ink); }
+.contact .back-home img { filter: invert(1); }   /* dark version on the cream paper */
+.contact .back-home__arrow { text-shadow: 2px 3px 4px rgba(0, 0, 0, 0.18); }
+
+/* ---------------- Signature: straddles Home and About ------------------- */
+.signature {
+  position: relative;
+  height: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+.signature__inner img {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 78vw;                        /* your name, a little larger than the design */
+  transform: translate(-48.1%, -55%);
+}
+
+/* -------------------------------- ABOUT --------------------------------- */
+.about {
+  min-height: 100vh;
+  min-height: calc(768 * var(--px));
+  background: var(--crimson);
+  padding: calc(94 * var(--px)) 0 calc(80 * var(--px));
+}
+.about__texture {
+  position: absolute; top: 0; right: 0;
+  width: calc(486 * var(--px));
+  pointer-events: none;
+  opacity: 0.6;
+}
+.about__text {
+  position: relative; z-index: 2;
+  padding-left: calc(78 * var(--px));
+  max-width: calc(915 * var(--px));
+}
+.frame-title--about img {
+  display: block;
+  width: calc(407 * var(--px));
+  margin-left: calc(-78 * var(--px));
+  margin-bottom: calc(-6 * var(--px));
+}
+.about__text p {
+  font-size: clamp(16px, calc(23.5 * var(--px)), 35px);
+  line-height: 1.48;
+  margin: 0 0 1.5em;
+}
+.about__side { position: absolute; inset: 0 0 0 auto; width: calc(400 * var(--px)); }
+.resume {
+  position: absolute;
+  top: calc(151 * var(--px));
+  right: calc(130 * var(--px));
+  width: calc(252 * var(--px));
+  display: block;
+  z-index: 3;
+  transition: transform 0.35s ease;
+}
+.resume:hover, .resume:focus-visible { transform: rotate(-3deg) translateY(-4px); }
+.resume__folder { display: block; width: 100%; }
+.resume__label { position: absolute; left: 5%; top: 20%; width: 89%; pointer-events: none; }
+.about__lily {
+  position: absolute;
+  top: calc(258 * var(--px));
+  right: calc(-54 * var(--px));
+  width: calc(328 * var(--px));
+  pointer-events: none;
+}
+
+/* -------------------------------- WORK ---------------------------------- */
+.work {
+  min-height: max(100vh, calc(768 * var(--px)));
+  min-height: max(100svh, calc(768 * var(--px)));
+  background: var(--crimson);
+  padding: calc(40 * var(--px)) 0 calc(130 * var(--px));
+}
+.work__floral { position: absolute; pointer-events: none; opacity: 0.45; }
+.work__floral--left  { left: calc(-120 * var(--px)); top: calc(-120 * var(--px)); width: calc(330 * var(--px)); }
+.work__floral--right { right: calc(-110 * var(--px)); bottom: calc(-60 * var(--px)); width: calc(330 * var(--px)); transform: scaleX(-1); opacity: 0.35; }
+.frame-title--work {
+  position: absolute; z-index: 2;
+  top: calc(-61 * var(--px));
+  right: calc(17 * var(--px));
+}
+.frame-title--work img { display: block; width: calc(379 * var(--px)); mix-blend-mode: screen; }
+
+.work__projects { position: relative; z-index: 1; }
+.project {
+  display: grid;
+  grid-template-columns: calc(526 * var(--px)) 1fr;   /* landscape print, 526 wide */
+  padding-left: calc(26 * var(--px));
+  padding-right: calc(80 * var(--px));
+  align-items: start;
+}
+.project__body { margin-left: calc(-30 * var(--px)); padding-top: calc(80 * var(--px)); max-width: calc(765 * var(--px)); }
+.project + .project { margin-top: calc(-52 * var(--px)); }
+/* every second project shifts like the design */
+.project:nth-child(even) { grid-template-columns: calc(372 * var(--px)) 1fr; padding-left: calc(124 * var(--px)); }
+.project:nth-child(even) .project__body { margin-left: calc(-52 * var(--px)); padding-top: calc(72 * var(--px)); max-width: calc(680 * var(--px)); }
+.project--stack .project__media { position: relative; z-index: 0; }
+
+.project__heading { line-height: 0; }
+.project__logo { height: calc(var(--logo, 60) * var(--px)); width: auto; }
+.project__name { font-size: clamp(26px, calc(42 * var(--px)), 60px); letter-spacing: 0.18em; text-transform: uppercase; line-height: 1.2; }
+.project__rule {
+  border: 0; border-top: 1px solid rgba(247, 239, 228, 0.8);
+  width: 72%; margin: calc(10 * var(--px)) 0 calc(14 * var(--px));
+}
+.project__desc {
+  font-size: clamp(15px, calc(22.5 * var(--px)), 34px);
+  line-height: 1.5;
+  margin: 0;
+}
+.project__desc.is-justified { text-align: justify; hyphens: none; }
+.project__link { display: inline-block; margin-top: 0.8em; font-style: italic; }
+
+/* Photos mounted on your torn-paper images (they include the paper shadow).
+   The photo sits in a "window" matched to the paper: same centre, same tilt. */
+.print { position: relative; isolation: isolate; transform: rotate(var(--tilt, 0deg)); }
+.print__sheet { position: relative; }
+.print__paper { display: block; width: 100%; height: auto; }
+.print__window { position: absolute; overflow: hidden; transform: translate(-50%, -50%) rotate(var(--paper-tilt)); }
+.print__photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.print--landscape .print__window { --paper-tilt: -1.3deg; left: 49.15%; top: 47.26%; width: 81.6%; height: 76.3%; }
+.print--portrait  .print__window { --paper-tilt: -4deg;   left: 45.17%; top: 44.95%; width: 64.56%; height: 75.17%; }
+.print__tape {                      /* your tape strip across the top edge */
+  position: absolute; z-index: 2;
+  left: -1%; top: -2.6%; width: 93%; height: auto;
+  transform: rotate(-1.2deg);
+}
+/* stack: two more prints peeking out behind the front one */
+.print__sheet--back1, .print__sheet--back2 { position: absolute; inset: 0; z-index: -1; }
+.print__sheet--back1 { transform: translate(-7%, -1.5%) rotate(3deg); }
+.print__sheet--back2 { transform: translate(-13%, 1%) rotate(-1.5deg); filter: brightness(0.94); }
+
+/* ------------------------------- CONTACT -------------------------------- */
+.page-contact { background: var(--paper); }
+.contact {
+  min-height: max(100vh, calc(768 * var(--px)));
+  min-height: max(100svh, calc(768 * var(--px)));
+  background-color: var(--paper);
+  background-size: cover;
+  background-position: center;
+  color: var(--ink);
+  text-align: center;
+  padding: calc(238 * var(--px)) 0 calc(60 * var(--px));
+}
+.contact__title { position: absolute; left: calc(28 * var(--px)); top: calc(72 * var(--px)); }
+.contact__title img { display: block; width: calc(328 * var(--px)); }
+.booth { position: relative; margin: 0 auto; width: calc(228 * var(--px)); }
+.booth__photo { display: block; width: 100%; }
+.booth__rose  { position: absolute; z-index: 2; width: 90%; left: -49%; top: -23.5%; pointer-events: none; }
+.booth__stamp { position: absolute; z-index: 2; width: 91%; left: 79%; top: 71%; transform: rotate(-1deg); }
+.contact__details {
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-size: clamp(16px, calc(23 * var(--px)), 34px);
+  line-height: 1.45;
+  margin-top: calc(38 * var(--px));
+}
+.contact__details p { margin: 0; }
+.contact__details a { text-decoration: none; }
+.contact__details a:hover, .contact__details a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+
+/* --------------------------- Phones and small tablets ------------------- */
+@media (max-width: 760px) {
+  :root { --px: calc(100vw / 600); }   /* everything grows relative to the screen */
+
+  /* On a phone the stage is centred on the portrait and the panels hug the screen edges */
+  .home { --cx: 730; }
+  .home__side { height: 54%; }
+  .home__side--left  { left: calc(var(--cx) * var(--u) - 50vw); top: 0; transform: translateX(-40%); }
+  .home__side--right { left: calc(var(--cx) * var(--u) + 50vw); top: auto; bottom: 0; transform: translateX(-62%); }
+  .home__nav { left: calc(var(--cx) * var(--u) - 50vw + 7vw); top: 9%; width: auto; height: auto; }
+  .home__nav li { position: static; margin-bottom: 1.2vh; }
+  .home__nav li:nth-child(1) { width: 24vw; margin-left: 2vw; }
+  .home__nav li:nth-child(2) { width: 26vw; margin-left: 11vw; }
+  .home__nav li:nth-child(3) { width: 23.5vw; margin-left: 11vw; }
+  .home__nav li:nth-child(4) { width: 42vw; }
+  .back-home { left: 5vw; bottom: 3vw; }
+  .signature__inner img { width: 98vw; transform: translate(-50%, -55%); }
+
+  .about { padding: 22vw 7vw 0; }
+  .about__texture { width: 62vw; opacity: .8; }
+  .about__text { padding-left: 0; max-width: none; }
+  .frame-title--about img { width: 64vw; margin-left: -6vw; }
+  .about__side { position: relative; width: auto; height: 70vw; inset: auto; }
+  .resume { top: 4vw; right: auto; left: 0; width: 46vw; }
+  .about__lily { top: 0; right: -14vw; width: 46vw; }
+
+  .work { padding: 30vw 0 22vw; }
+  .frame-title--work { top: -8vw; right: 1vw; }
+  .frame-title--work img { width: 62vw; }
+  .project, .project:nth-child(even) { grid-template-columns: 1fr; padding: 0 8vw; }
+  .project__body, .project:nth-child(even) .project__body { margin-left: 0; }
+  .project + .project { margin-top: 14vw; }
+  .project .project__media { width: 100%; }
+  .project:nth-child(even) .project__media { width: 76%; margin-left: 16%; }
+  .project__body, .project:nth-child(even) .project__body { padding-top: 7vw; max-width: none; }
+  .project__logo { height: calc(var(--logo, 60) * 0.55px); }
+  .project__rule { width: 100%; margin: 12px 0 14px; }
+
+  .contact { padding: 50vw 0 22vw; }
+  .contact__title { left: 3vw; top: 10vw; }
+  .contact__title img { width: 60vw; }
+  .booth { width: 46vw; }
+  .booth__rose  { width: 75%; left: -38%; top: -18%; }
+  .booth__stamp { width: 75%; left: 70%; }
+  .contact__details { margin-top: 12vw; }
+}
+
+/* Add ?placeholders to the page address to outline every placeholder image */
+.show-placeholders img[src*="PLACEHOLDER"] { outline: 4px dashed #ffd400; outline-offset: -4px; }
