@@ -51,6 +51,27 @@
     contactSection.style.backgroundImage = 'url("' + S.contact.background + '")';
   }
 
+  // Text and paragraph lists: data-text="path" and data-paras="path.to.list"
+  document.querySelectorAll("[data-text]").forEach(function (n) {
+    var v = get(n.getAttribute("data-text"));
+    if (v) n.textContent = v; else n.hidden = true;
+  });
+  document.querySelectorAll("[data-paras]").forEach(function (box) {
+    var list = get(box.getAttribute("data-paras")) || [];
+    if (typeof list === "string") list = [list];
+    list.forEach(function (p) { box.appendChild(el("p", { text: p })); });
+  });
+  document.querySelectorAll("[data-bg]").forEach(function (n) {
+    var v = get(n.getAttribute("data-bg"));
+    if (v) n.style.backgroundImage = 'url("' + v + '")';
+  });
+  var swatches = $('[data-slot="palette"]');
+  if (swatches && S.athleta) (S.athleta.palette || []).forEach(function (c) {
+    var s = el("span", { "class": "ath-swatch" });
+    s.style.background = c;
+    swatches.appendChild(s);
+  });
+
   // "← home" links
   var bh = S.backToHome || {};
   document.querySelectorAll('[data-slot="back-home"]').forEach(function (a) {
@@ -63,7 +84,7 @@
   var ul = $('[data-slot="home-links"]');
   if (ul) (S.home.links || []).forEach(function (l) {
     var inner = l.image ? el("img", { src: l.image, alt: l.label }) : document.createTextNode(l.label);
-    ul.appendChild(el("li", {}, [el("a", { href: l.href }, [inner])]));
+    ul.appendChild(el("li", { "class": "nav-" + String(l.label).toLowerCase().replace(/[^a-z0-9]+/g, "-") }, [el("a", { href: l.href }, [inner])]));
   });
 
   // About paragraphs
@@ -104,12 +125,15 @@
     var heading = el("h2", { "class": "project__heading" }, [logo]);
     var desc = el("p", { "class": "project__desc", text: p.description });
     if (p.textAlign === "justify") desc.classList.add("is-justified");
-    var more = p.link ? el("a", { "class": "project__link", href: p.link, target: "_blank", rel: "noopener", text: "View project" }) : null;
+    var more = (p.link && !p.page) ? el("a", { "class": "project__link", href: p.link, target: "_blank", rel: "noopener", text: "View project" }) : null;
+    var media = el("div", { "class": "project__media" }, [frame]);
+    var body = el("div", { "class": "project__body" }, [heading, el("hr", { "class": "project__rule" }), desc, more]);
+    if (p.page) {   // the photo, logo and text all open the project's own page
+      media = el("a", { "class": "project__media project__open", href: p.page, "aria-label": "Open the " + p.name + " project" }, [frame]);
+      body = el("a", { "class": "project__body project__open", href: p.page }, [heading, el("hr", { "class": "project__rule" }), desc]);
+    }
 
-    list.appendChild(el("article", { "class": "project project--" + style, id: "project-" + (i + 1) }, [
-      el("div", { "class": "project__media" }, [frame]),
-      el("div", { "class": "project__body" }, [heading, el("hr", { "class": "project__rule" }), desc, more])
-    ]));
+    list.appendChild(el("article", { "class": "project project--" + style + (p.page ? " has-page" : ""), id: "project-" + (i + 1) }, [media, body]));
   });
 
   // Contact details

@@ -12,6 +12,17 @@
      3. Put the new family name first in the matching --font-… line.
    ========================================================================== */
 
+/* ATHLETA PAGE TEXT FONT = The Seasons. Upload your font file into the
+   "fonts" folder named exactly TheSeasons.woff2 (or .otf / .ttf).
+   Until it is there, Cormorant Garamond (a free look-alike) is shown. */
+@font-face {
+  font-family: "The Seasons";
+  src: local("The Seasons"), local("TheSeasons-Regular"),
+       url("fonts/TheSeasons.woff2") format("woff2"),
+       url("fonts/TheSeasons.otf") format("opentype"),
+       url("fonts/TheSeasons.ttf") format("truetype");
+  font-display: swap;
+}
 /*
 @font-face { font-family: "MyScript"; src: url("fonts/MyScript.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "MySerif";  src: url("fonts/MySerif.woff2")  format("woff2"); font-display: swap; }
@@ -21,6 +32,10 @@
 :root {
   --font-serif:  "Playfair Display", Georgia, "Times New Roman", serif; /* about + work text */
   --font-sans:   "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif; /* contact details   */
+  --font-athleta: "The Seasons", "Cormorant Garamond", Georgia, serif; /* Athleta page text   */
+  --font-athleta-script: "Alex Brush", cursive;                           /* Athleta page titles */
+  --athleta-blue: #353a5a;  /* Athleta page, under the wallpaper */
+  --athleta-gold: #c39d5c;  /* Athleta page text and titles */
 
   --crimson: #8F1633;      /* About + Work background */
   --crimson-deep: #83112f;
@@ -92,13 +107,12 @@ section { position: relative; overflow: hidden; }
 
 .home__nav { left: 0; top: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
 .home__nav ul { list-style: none; margin: 0; padding: 0; }
-.home__nav li { position: absolute; line-height: 0; pointer-events: auto; }
+.home__nav li { line-height: 0; pointer-events: auto; }
 /* each title image is sized and placed so its lettering matches the design */
-.home__nav li:nth-child(1) { left: calc(252.9 * var(--u)); top: calc(92.8 * var(--u));  width: calc(144.6 * var(--u)); }
-.home__nav li:nth-child(2) { left: calc(312.1 * var(--u)); top: calc(185.2 * var(--u)); width: calc(156.6 * var(--u)); }
-.home__nav li:nth-child(3) { left: calc(309.9 * var(--u)); top: calc(282.4 * var(--u)); width: calc(140.7 * var(--u)); }
-.home__nav li:nth-child(4) { left: calc(216.7 * var(--u)); top: calc(367.9 * var(--u)); width: calc(255.4 * var(--u)); }
-.home__nav li:nth-child(n+5) { position: static; }
+.home__nav .nav-about, .home__nav .nav-portfolio, .home__nav .nav-contact { position: absolute; }
+.home__nav .nav-about { left: calc(312.1 * var(--u)); top: calc(185.2 * var(--u)); width: calc(156.6 * var(--u)); }
+.home__nav .nav-portfolio { left: calc(299 * var(--u)); top: calc(270.7 * var(--u)); width: calc(283.2 * var(--u)); }
+.home__nav .nav-contact { left: calc(216.7 * var(--u)); top: calc(367.9 * var(--u)); width: calc(255.4 * var(--u)); }
 .home__nav a { display: block; transition: transform 0.3s ease, opacity 0.3s ease; }
 .home__nav img { display: block; width: 100%; height: auto; }
 .home__nav a:hover, .home__nav a:focus-visible { transform: translateX(6px); opacity: 0.85; }
@@ -151,6 +165,13 @@ section { position: relative; overflow: hidden; }
   pointer-events: none;
   opacity: 0.6;
 }
+/* red brush flowers: start at the bottom left of About and carry on at the top of Portfolio */
+.about__floral, .work__lily {
+  position: absolute; pointer-events: none; opacity: 0.9;
+  left: calc(-272 * var(--px)); width: calc(750 * var(--px));
+}
+.about__floral { top: calc(400 * var(--px)); }
+.work__lily { top: calc(-344 * var(--px)); }
 .about__text {
   position: relative; z-index: 2;
   padding-left: calc(78 * var(--px));
@@ -197,7 +218,7 @@ section { position: relative; overflow: hidden; }
 }
 .work__floral { position: absolute; pointer-events: none; opacity: 0.45; }
 .work__floral--left  { left: calc(-120 * var(--px)); top: calc(-120 * var(--px)); width: calc(330 * var(--px)); }
-.work__floral--right { right: calc(-110 * var(--px)); bottom: calc(-60 * var(--px)); width: calc(330 * var(--px)); transform: scaleX(-1); opacity: 0.35; }
+.work__vine { position: absolute; pointer-events: none; left: calc(1092 * var(--px)); top: calc(117 * var(--px)); width: calc(467 * var(--px)); }   /* placed as in the design */
 .frame-title--work {
   position: absolute; z-index: 2;
   top: calc(-61 * var(--px));
@@ -213,11 +234,11 @@ section { position: relative; overflow: hidden; }
   padding-right: calc(80 * var(--px));
   align-items: start;
 }
-.project__body { margin-left: calc(-30 * var(--px)); padding-top: calc(80 * var(--px)); max-width: calc(765 * var(--px)); }
+.project__body { margin-left: calc(-16 * var(--px)); padding-top: calc(80 * var(--px)); max-width: calc(765 * var(--px)); }
 .project + .project { margin-top: calc(-52 * var(--px)); }
 /* every second project shifts like the design */
 .project:nth-child(even) { grid-template-columns: calc(372 * var(--px)) 1fr; padding-left: calc(124 * var(--px)); }
-.project:nth-child(even) .project__body { margin-left: calc(-52 * var(--px)); padding-top: calc(72 * var(--px)); max-width: calc(680 * var(--px)); }
+.project:nth-child(even) .project__body { margin-left: calc(-38 * var(--px)); padding-top: calc(72 * var(--px)); max-width: calc(680 * var(--px)); }
 .project--stack .project__media { position: relative; z-index: 0; }
 
 .project__heading { line-height: 0; }
@@ -283,6 +304,149 @@ section { position: relative; overflow: hidden; }
 .contact__details a { text-decoration: none; }
 .contact__details a:hover, .contact__details a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 
+/* Projects that open their own page (e.g. Athleta) */
+a.project__open { display: block; color: inherit; text-decoration: none; }
+a.project__open .print, a.project__open .project__logo { transition: transform 0.35s ease, filter 0.35s ease; }
+a.project__open:hover .print, a.project__open:focus-visible .print { transform: rotate(var(--tilt, 0deg)) scale(1.02); }
+a.project__open:hover .project__logo, a.project__open:focus-visible .project__logo { filter: drop-shadow(0 0 6px rgba(255,255,255,0.35)); }
+a.project__open:focus-visible { outline: 2px solid var(--cream); outline-offset: 6px; }
+
+/* ------------------------------ ATHLETA PAGE ----------------------------- */
+/* Measured from your Athleta design (1600 px wide); 1 design px = var(--a) */
+.page-athleta { background: var(--athleta-blue); --a: calc(100vw / 1600); }
+.ath {
+  background: var(--athleta-blue) repeat-y center top / 100% auto;
+  color: var(--athleta-gold);
+  font-family: var(--font-athleta);
+  font-weight: 500;
+  overflow: hidden;
+}
+.ath section { overflow: visible; }
+.ath-copy p { font-size: calc(31.5 * var(--a)); line-height: 1.3; margin: 0 0 1.05em; }
+.ath-copy p:last-child { margin-bottom: 0; }
+.ath-script { font-family: var(--font-athleta-script); font-weight: 400; line-height: 1; margin: 0; color: var(--athleta-gold); }
+.ath-photo { display: block; object-fit: cover; }
+
+/* 1. intro */
+.ath-intro {
+  position: relative;
+  display: grid; grid-template-columns: calc(515 * var(--a)) calc(783 * var(--a));
+  column-gap: calc(45 * var(--a));
+  padding: calc(52 * var(--a)) 0 0 calc(195 * var(--a));
+}
+.ath-scarf { position: absolute; z-index: 0; pointer-events: none; left: calc(-108 * var(--a)); top: calc(-82 * var(--a)); width: calc(390 * var(--a)); }
+.ath-intro__text { position: relative; z-index: 1; }
+.ath-title { font-family: var(--font-athleta); font-weight: 600; font-size: calc(157 * var(--a)); line-height: 0.92; margin: 0 0 calc(62 * var(--a)) calc(20 * var(--a)); letter-spacing: 0.005em; }
+.ath-intro__photo { width: 100%; height: calc(540 * var(--a)); margin-top: calc(35 * var(--a)); object-position: 50% 40%; }
+
+/* 2. mood board + palette */
+.ath-mood { position: relative; padding-top: calc(95 * var(--a)); }
+.ath-mood__images { position: relative; height: calc(400 * var(--a)); }
+.ath-mood__img { position: absolute; object-fit: cover; }
+.ath-mood__img--1 { left: calc(62 * var(--a));  top: 0;                     width: calc(300 * var(--a)); height: calc(390 * var(--a)); }
+.ath-mood__img--2 { left: calc(385 * var(--a)); top: calc(2 * var(--a));  width: calc(390 * var(--a)); height: calc(393 * var(--a)); }
+.ath-mood__img--3 { left: calc(803 * var(--a)); top: calc(8 * var(--a));  width: calc(280 * var(--a)); height: calc(387 * var(--a)); }
+.ath-swatches { position: absolute; left: calc(1227 * var(--a)); top: calc(15 * var(--a)); width: calc(214 * var(--a)); height: calc(392 * var(--a)); display: flex; flex-direction: column; }
+.ath-swatch { flex: 1; display: block; }
+.ath-script--palette { position: relative; z-index: 1; font-size: calc(160 * var(--a)); margin: calc(-118 * var(--a)) 0 0 calc(62 * var(--a)); }
+.ath-copy--wide { width: calc(1000 * var(--a)); margin: calc(18 * var(--a)) 0 0 calc(85 * var(--a)); }
+
+/* 3. styling & wardrobe */
+.ath-styling { padding: calc(28 * var(--a)) calc(230 * var(--a)) 0 calc(85 * var(--a)); }
+.ath-script--styling { font-size: calc(82 * var(--a)); text-align: right; margin-right: calc(-153 * var(--a)); }
+.ath-copy--full { margin-top: calc(6 * var(--a)); }
+.ath-copy--full p:last-child { text-align: justify; }
+
+/* 4. body language & poses / beauty & character */
+.ath-poses {
+  display: grid; grid-template-columns: calc(689 * var(--a)) calc(686 * var(--a));
+  column-gap: calc(45 * var(--a));
+  padding: calc(60 * var(--a)) 0 calc(40 * var(--a)) calc(63 * var(--a));
+  align-items: start;
+}
+.ath-script--body { font-size: calc(79 * var(--a)); margin-top: calc(40 * var(--a)); white-space: nowrap; }
+.ath-poses__body { width: 100%; height: calc(835 * var(--a)); margin-top: calc(85 * var(--a)); object-position: 58% 40%; }
+.ath-copy--body { width: calc(600 * var(--a)); margin: calc(114 * var(--a)) 0 0 calc(50 * var(--a)); }
+.ath-back { position: relative; margin: 0; width: calc(637 * var(--a)); }
+.ath-back .ath-photo { width: 100%; height: calc(741 * var(--a)); object-position: 50% 30%; }
+.ath-back__logo { position: absolute; left: calc(53 * var(--a)); top: calc(298 * var(--a)); width: calc(528 * var(--a)); height: auto; }
+.ath-caption { font-size: calc(31.5 * var(--a)); line-height: 1.3; text-align: center; margin: calc(47 * var(--a)) 0 0 calc(38 * var(--a)); width: calc(565 * var(--a)); }
+.ath-script--beauty { font-size: calc(100 * var(--a)); margin: calc(8 * var(--a)) 0 0 calc(3 * var(--a)); white-space: nowrap; position: relative; z-index: 1; }
+.ath-poses__beauty { width: calc(586 * var(--a)); height: calc(771 * var(--a)); margin: calc(-40 * var(--a)) 0 0 calc(100 * var(--a)); object-position: 50% 35%; }
+
+/* 5. closing portrait */
+.ath-final { position: relative; height: calc(980 * var(--a)); overflow: hidden; background: #b07a52; }
+.ath-final__photo { position: absolute; left: 0; top: 0; width: 134%; max-width: none; height: auto; }
+.ath-final__logo { position: absolute; left: calc(118 * var(--a)); top: calc(288 * var(--a)); width: calc(562 * var(--a)); height: auto; }
+.page-athleta .back-home { color: #fff; }
+
+/* -------------------------------- JAL PAGE -------------------------------- */
+/* Measured from your JAL design (1600 px wide); 1 design px = var(--j) */
+.page-jal { --j: calc(100vw / 1600); background: #1d1d1d; }
+.jal { color: #fff; font-family: "Poppins", "Helvetica Neue", Arial, sans-serif; font-weight: 300; overflow: hidden; }
+.jal figure { margin: 0; }
+.jal img { display: block; }
+.jal-s1, .jal-s2, .jal-s3 { position: relative; overflow: hidden; }
+.jal-s1 { height: calc(898 * var(--j)); background: #2c2c2b; }
+.jal-s2 { height: calc(896 * var(--j)); background: #111; }
+.jal-s3 { height: calc(898 * var(--j)); background: #8d8c87; }
+
+/* Kufic borders, repeated down the left side and across section 3 */
+.jal-border { position: absolute; z-index: 3; top: 0; bottom: 0; pointer-events: none;
+  width: calc(93.2 * var(--j)); left: calc(39.2 * var(--j));
+  background-repeat: repeat-y; background-size: calc(93.2 * var(--j)) calc(851 * var(--j)); }
+.jal-border--white { background-image: url("images/jal/border-white.webp"); }
+.jal-border--black { background-image: url("images/jal/border-black.webp"); left: calc(65.2 * var(--j)); z-index: 2; }
+.jal-border--s1 { background-position: 0 calc(-2 * var(--j)); }
+.jal-border--s2 { background-position: 0 calc(-49 * var(--j)); }
+
+/* 1. top */
+.jal-s1__bg { position: absolute; left: 0; top: 0; width: calc(1095 * var(--j)); height: 100%; }
+.jal-s1__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.jal-s1__bg::after { content: ""; position: absolute; inset: 0; background: rgba(53, 53, 51, 0.78); }
+.jal-s1__intro { position: absolute; z-index: 2; left: 0; top: 0; width: calc(1095 * var(--j)); height: 100%; }
+.jal-s1__logo { position: absolute; margin: 0; left: calc(420 * var(--j)); top: calc(84.6 * var(--j)); width: calc(254 * var(--j)); }
+.jal-s1__logo img { width: 100%; }
+.jal-copy { position: absolute; left: calc(199 * var(--j)); top: calc(320 * var(--j)); width: calc(732 * var(--j)); text-align: center; }
+.jal-copy p { margin: 0; font-size: calc(25 * var(--j)); line-height: calc(32.8 * var(--j)); }
+.jal-s1__collage { position: absolute; left: calc(1095 * var(--j)); top: 0; width: calc(505 * var(--j)); height: 100%; object-fit: cover; }
+
+/* 2. looks */
+.jal-s2__fabric, .jal-s2__lights { position: absolute; top: 0; height: 100%; }
+.jal-s2__fabric { left: 0; width: calc(658 * var(--j)); }
+.jal-s2__lights { left: calc(658 * var(--j)); right: 0; }
+.jal-s2__fabric img, .jal-s2__lights img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.jal-look { position: absolute; z-index: 1; overflow: hidden; }
+.jal-look__photo { width: 100%; height: 100%; object-fit: cover; }
+.jal-look--1 { left: calc(137 * var(--j)); top: calc(158 * var(--j)); width: calc(327 * var(--j)); height: calc(593 * var(--j)); }
+.jal-look--1 .jal-look__photo { object-position: 98% 0; }
+.jal-look--2 { left: calc(561 * var(--j));  top: calc(190 * var(--j)); width: calc(342 * var(--j)); height: calc(532 * var(--j)); }
+.jal-look--3 { left: calc(903 * var(--j));  top: calc(190 * var(--j)); width: calc(264 * var(--j)); height: calc(532 * var(--j)); }
+.jal-look--4 { left: calc(1167 * var(--j)); top: calc(190 * var(--j)); width: calc(355 * var(--j)); height: calc(532 * var(--j)); }
+/* small JAL logo over each face */
+.jal-mark { position: absolute; z-index: 1; height: auto; pointer-events: none; }
+.jal-look--1 .jal-mark { left: 31.5%; top: 7.34%; width: 27.8%; }
+.jal-look--2 .jal-mark { left: 45.3%; top: 7.24%; width: 26.6%; }
+.jal-look--4 .jal-mark { left: 27.6%; top: 7.24%; width: 25.6%; }
+
+/* 3. wall photos and close-ups */
+.jal-s3__half { position: absolute; top: 0; width: 50%; height: 100%; overflow: hidden; }
+.jal-s3__half--left { left: 0; }
+.jal-s3__half--right { left: 50%; }
+.jal-s3__half > img:first-child { position: absolute; height: auto; max-width: none; }
+.jal-s3__half--left > img:first-child { left: -8%; top: -7.8%; width: 107.5%; }
+.jal-s3__half--right > img:first-child { left: -15%; top: -0.22%; width: 115.6%; }
+.jal-s3__half--left .jal-mark { left: 38.25%; top: 17.87%; width: 11.4%; }
+.jal-across { position: absolute; z-index: 2; left: 0; top: calc(68 * var(--j)); width: 100%; height: calc(93.2 * var(--j)); pointer-events: none; }
+.jal-across span { position: absolute; top: 0; width: 50%; height: 100%;
+  background-repeat: no-repeat; background-size: calc(851 * var(--j)) 100%; background-position: calc(-4 * var(--j)) 0; }
+.jal-across--white { left: 0; background-image: url("images/jal/border-white-across.webp"); }
+.jal-across--black { left: 50%; background-image: url("images/jal/border-black-across.webp"); }
+.jal-detail { position: absolute; z-index: 3; object-fit: cover; }
+.jal-detail--lace { left: calc(454 * var(--j)); top: calc(503 * var(--j)); width: calc(385 * var(--j)); height: calc(378 * var(--j)); }
+.jal-detail--navy { left: calc(1295 * var(--j)); top: calc(160 * var(--j)); width: calc(308 * var(--j)); height: calc(410 * var(--j)); }
+.page-jal .back-home { z-index: 5; color: #fff; }
+
 /* --------------------------- Phones and small tablets ------------------- */
 @media (max-width: 760px) {
   :root { --px: calc(100vw / 600); }   /* everything grows relative to the screen */
@@ -294,10 +458,10 @@ section { position: relative; overflow: hidden; }
   .home__side--right { left: calc(var(--cx) * var(--u) + 50vw); top: auto; bottom: 0; transform: translateX(-62%); }
   .home__nav { left: calc(var(--cx) * var(--u) - 50vw + 7vw); top: 9%; width: auto; height: auto; }
   .home__nav li { position: static; margin-bottom: 1.2vh; }
-  .home__nav li:nth-child(1) { width: 24vw; margin-left: 2vw; }
-  .home__nav li:nth-child(2) { width: 26vw; margin-left: 11vw; }
-  .home__nav li:nth-child(3) { width: 23.5vw; margin-left: 11vw; }
-  .home__nav li:nth-child(4) { width: 42vw; }
+  .home__nav .nav-about, .home__nav .nav-portfolio, .home__nav .nav-contact { position: static; }
+  .home__nav .nav-about { width: 26vw; margin-left: 11vw; }
+  .home__nav .nav-portfolio { width: 47vw; margin: -1.66vw 0 -2.6vw 7.2vw; }
+  .home__nav .nav-contact { width: 42vw; }
   .back-home { left: 5vw; bottom: 3vw; }
   .signature__inner img { width: 98vw; transform: translate(-50%, -55%); }
 
@@ -310,6 +474,7 @@ section { position: relative; overflow: hidden; }
   .about__lily { top: 0; right: -14vw; width: 46vw; }
 
   .work { padding: 30vw 0 22vw; }
+  .work__vine { left: auto; right: -14vw; top: 46vw; width: 46vw; opacity: 0.85; }
   .frame-title--work { top: -8vw; right: 1vw; }
   .frame-title--work img { width: 62vw; }
   .project, .project:nth-child(even) { grid-template-columns: 1fr; padding: 0 8vw; }
@@ -328,6 +493,64 @@ section { position: relative; overflow: hidden; }
   .booth__rose  { width: 75%; left: -38%; top: -18%; }
   .booth__stamp { width: 75%; left: 70%; }
   .contact__details { margin-top: 12vw; }
+
+  .about__floral { top: auto; bottom: -95vw; left: -45vw; width: 100vw; }
+  .work__lily { top: -60vw; left: -45vw; width: 100vw; }
+
+  /* JAL page on phones */
+  .jal-s1, .jal-s2, .jal-s3 { height: auto; }
+  .jal-s1__bg { width: 100%; height: auto; bottom: 177.8vw; }
+  .jal-border { width: 9vw; left: 1vw; background-size: 9vw 82.2vw; }
+  .jal-border--s1 { bottom: 177.8vw; }
+  .jal-border--black { left: 3.5vw; }
+  .jal-s1__intro { position: relative; width: auto; height: auto; padding: 12vw 6vw 12vw 13vw; }
+  .jal-s1__logo { position: static; width: 34vw; margin: 0 auto 6vw; }
+  .jal-copy { position: static; width: auto; }
+  .jal-copy p { font-size: 3.9vw; line-height: 1.5; }
+  .jal-s1__collage { position: static; width: 100%; height: auto; }
+  .jal-s2 { padding: 10vw 4vw 10vw 13vw; }
+  .jal-s2__fabric { width: 42%; }
+  .jal-s2__lights { left: 42%; }
+  .jal-s2__looks { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; align-items: start; }
+  .jal-look { position: relative; left: auto !important; top: auto !important; width: auto !important; height: auto !important; }
+  .jal-look--1 { aspect-ratio: 327 / 593; }
+  .jal-look--2, .jal-look--4 { aspect-ratio: 342 / 532; }
+  .jal-look--3 { aspect-ratio: 264 / 532; }
+  .jal-s3__half { position: relative; width: 100%; height: auto; aspect-ratio: 800 / 898; left: 0 !important; }
+  .jal-across { position: absolute; inset: 0; height: auto; top: 0; }
+  .jal-across span { width: 100%; height: 11.65vw; left: 0; background-size: 106.4vw 100%; background-position: -0.5vw 0; }
+  .jal-across .jal-across--white { top: 8.5vw; }
+  .jal-across .jal-across--black { top: calc(112.25vw + 8.5vw); }
+  .jal-detail--lace { left: 56vw; top: 62.9vw; width: 42vw; height: 41.2vw; }
+  .jal-detail--navy { left: 61.9vw; top: calc(112.25vw + 20vw); width: 38.1vw; height: 50.7vw; }
+
+  /* Athleta page on phones: one column */
+  .ath-copy p, .ath-caption { font-size: 4.6vw; }
+  .ath-intro { grid-template-columns: 1fr; padding: 16vw 6vw 0; }
+  .ath-scarf { width: 30vw; left: -12vw; top: -8vw; }
+  .ath-title { font-size: 19vw; margin: 0 0 6vw 18vw; }
+  .ath-intro__photo { height: 62vw; margin-top: 7vw; }
+  .ath-mood { padding: 10vw 6vw 0; }
+  .ath-mood__images { height: auto; display: grid; grid-template-columns: 1fr 1.25fr 0.9fr; gap: 2.5vw; }
+  .ath-mood__img { position: static; width: 100% !important; height: 40vw !important; }
+  .ath-swatches { position: static; grid-column: 1 / -1; width: 100%; height: 10vw; flex-direction: row; }
+  .ath-script--palette { font-size: 17vw; margin: -5vw 0 0 2vw; }
+  .ath-copy--wide { width: auto; margin: 3vw 0 0; }
+  .ath-styling { padding: 10vw 6vw 0; }
+  .ath-script--styling { font-size: 11.5vw; margin-right: 0; }
+  .ath-poses { grid-template-columns: 1fr; padding: 10vw 6vw 12vw; row-gap: 10vw; }
+  .ath-script--body { font-size: 9.6vw; margin-top: 0; white-space: normal; }
+  .ath-poses__body { height: 100vw; margin-top: 4vw; }
+  .ath-copy--body { width: auto; margin: 6vw 0 0; }
+  .ath-back { width: 100%; }
+  .ath-back .ath-photo { height: 116vw; }
+  .ath-back__logo { left: 8%; top: 39%; width: 84%; }
+  .ath-caption { width: auto; margin: 6vw 0 0; }
+  .ath-script--beauty { font-size: 12.5vw; margin: 6vw 0 0; }
+  .ath-poses__beauty { width: 100%; height: 120vw; margin: 2vw 0 0; }
+  .ath-final { height: 120vw; }
+  .ath-final__photo { width: 100%; height: 100%; object-fit: cover; object-position: 21% 30%; }
+  .ath-final__logo { left: 4vw; top: 22vw; width: 40vw; }
 }
 
 /* Add ?placeholders to the page address to outline every placeholder image */

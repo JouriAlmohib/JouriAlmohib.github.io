@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio · Jouri Almohib</title>
+  <meta name="description" content="Portfolio of Jouri Almohib: design and creative direction.">
+
+  <!-- Body fonts (stand-ins until your own fonts arrive; see the top of styles.css) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-work">
+  <!-- PORTFOLIO PAGE (portfolio.html). Projects come from content.js. -->
+  <main>
+    <section id="work" class="work" aria-labelledby="work-title">
+      <img class="work__lily" data-src="work.lilyFloral" alt="" aria-hidden="true">
+      <img class="work__floral work__floral--left" data-src="work.backgroundFloral" alt="" aria-hidden="true">
+      <img class="work__vine" data-src="work.vine" alt="" aria-hidden="true">
+      <h1 id="work-title" class="frame-title frame-title--work"><img data-src="work.titleImage" data-alt="work.titleAlt" alt=""></h1>
+      <div class="work__projects" data-slot="projects"></div>
+      <a class="back-home" href="index.html" data-slot="back-home"></a>
+    </section>
+  </main>
+
+  <noscript><p style="padding:2rem;text-align:center">Please enable JavaScript to view this portfolio.</p></noscript>
+  <script src="content.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

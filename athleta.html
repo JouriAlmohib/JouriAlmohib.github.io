@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Athleta · Jouri Almohib</title>
+  <meta name="description" content="Athleta campaign concept by Jouri Almohib.">
+
+  <!-- Fonts: Alex Brush for the script titles; Cormorant Garamond stands in for
+       The Seasons until that font file is added (see the top of styles.css). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:wght@500;600&family=Hanken+Grotesk:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-athleta">
+  <!-- ATHLETA PROJECT PAGE (athleta.html). All words and pictures come from
+       the "athleta" part of content.js. -->
+  <main class="ath" data-bg="athleta.background">
+
+    <!-- 1. Title, introduction and main photo -->
+    <section class="ath-intro" aria-labelledby="ath-title">
+      <img class="ath-scarf" data-src="athleta.scarfImage" alt="" aria-hidden="true">
+      <div class="ath-intro__text">
+        <h1 id="ath-title" class="ath-title" data-text="athleta.title"></h1>
+        <div class="ath-copy" data-paras="athleta.intro"></div>
+      </div>
+      <img class="ath-photo ath-intro__photo" data-src="athleta.heroPhoto" data-alt="athleta.heroAlt" alt="">
+    </section>
+
+    <!-- 2. Mood board and colour palette -->
+    <section class="ath-mood" aria-labelledby="ath-palette-title">
+      <div class="ath-mood__images">
+        <img class="ath-mood__img ath-mood__img--1" data-src="athleta.moodboard.0.image" data-alt="athleta.moodboard.0.alt" alt="">
+        <img class="ath-mood__img ath-mood__img--2" data-src="athleta.moodboard.1.image" data-alt="athleta.moodboard.1.alt" alt="">
+        <img class="ath-mood__img ath-mood__img--3" data-src="athleta.moodboard.2.image" data-alt="athleta.moodboard.2.alt" alt="">
+        <div class="ath-swatches" data-slot="palette" role="img" aria-label="Colour palette: brown, navy, black and gold"></div>
+      </div>
+      <h2 id="ath-palette-title" class="ath-script ath-script--palette" data-text="athleta.paletteTitle"></h2>
+      <div class="ath-copy ath-copy--wide" data-paras="athleta.paletteText"></div>
+    </section>
+
+    <!-- 3. Styling and wardrobe -->
+    <section class="ath-styling" aria-labelledby="ath-styling-title">
+      <h2 id="ath-styling-title" class="ath-script ath-script--styling" data-text="athleta.stylingTitle"></h2>
+      <div class="ath-copy ath-copy--full" data-paras="athleta.stylingText"></div>
+    </section>
+
+    <!-- 4. Body language & poses / Beauty & character -->
+    <section class="ath-poses" aria-labelledby="ath-body-title">
+      <div class="ath-poses__left">
+        <h2 id="ath-body-title" class="ath-script ath-script--body" data-text="athleta.bodyTitle"></h2>
+        <img class="ath-photo ath-poses__body" data-src="athleta.bodyPhoto" data-alt="athleta.bodyAlt" alt="">
+        <div class="ath-copy ath-copy--body" data-paras="athleta.bodyText"></div>
+      </div>
+      <div class="ath-poses__right">
+        <figure class="ath-back">
+          <img class="ath-photo" data-src="athleta.backPhoto" data-alt="athleta.backAlt" alt="">
+          <img class="ath-back__logo" data-src="athleta.logoWhite" alt="Athleta">
+        </figure>
+        <p class="ath-caption" data-text="athleta.posesCaption"></p>
+        <h2 class="ath-script ath-script--beauty" data-text="athleta.beautyTitle"></h2>
+        <img class="ath-photo ath-poses__beauty" data-src="athleta.beautyPhoto" data-alt="athleta.beautyAlt" alt="">
+      </div>
+    </section>
+
+    <!-- 5. Closing portrait on the brown backdrop -->
+    <section class="ath-final" aria-label="Campaign portrait">
+      <img class="ath-final__photo" data-src="athleta.finalPhoto" data-alt="athleta.finalAlt" alt="">
+      <img class="ath-final__logo" data-src="athleta.logoNavy" alt="Athleta">
+      <a class="back-home" href="index.html" data-slot="back-home"></a>
+    </section>
+  </main>
+
+  <noscript><p style="padding:2rem;text-align:center">Please enable JavaScript to view this portfolio.</p></noscript>
+  <script src="content.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>
